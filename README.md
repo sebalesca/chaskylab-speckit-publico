@@ -1,70 +1,27 @@
-# Chasky Lab · GitHub Spec Kit en 10 episodios
+# 05 · Las dos fichas van juntas
 
-Dos clientes quieren el último par. El agente tiene que **planificar antes de programar** y demostrar que la aplicación confirma una sola reserva. Proyecto de práctica en español con datos inventados, ASP.NET Core 8 y una prueba concurrente reproducible.
+**Chasky Lab · Spec Kit** | Rama `episodio-05`
 
-## Cómo seguir la temporada
+## Qué hace este paso
 
-Consultá el capítulo, cambiá a su rama y abrí su `README.md`. Las ramas son puntos de partida de prácticas, **no** un historial lineal de lo que generó Copilot. La rama `main` contiene la implementación de referencia y los ejemplos de documentación para comparar después de intentar cada ejercicio.
+`/speckit-plan` traduce los requisitos a un diseño técnico y una estrategia de pruebas sin implementar todavía.
 
-| Capítulo | Rama | Entrega de práctica |
-|---|---|---|
-| [01 · La última caja](docs/01.md) | `episodio-01` | Inicializar el proyecto e identificar qué va en terminal y qué va en chat. |
-| [02 · Una caja, una regla](docs/02.md) | `episodio-02` | Definir dos principios verificables. |
-| [03 · Una sola promesa](docs/03.md) | `episodio-03` | Escribir la especificación en términos del usuario. |
-| [04 · El papel que vencía](docs/04.md) | `episodio-04` | Aclarar vigencia y reintentos por ID. |
-| [05 · Las dos fichas van juntas](docs/05.md) | `episodio-05` | Diseñar un plan que impida la doble reserva. |
-| [06 · Antes del cartel, las fichas](docs/06.md) | `episodio-06` | Revisar requisitos y ordenar tareas. |
-| [07 · La ficha que falta](docs/07.md) | `episodio-07` | Detectar y corregir una inconsistencia. |
-| [08 · Primer día de prueba](docs/08.md) | `episodio-08` | Completar la implementación inicial. |
-| [09 · El último par, a prueba](docs/09.md) | `episodio-09` | Ejecutar la prueba HTTP concurrente. |
-| [10 · ¿Ya podemos abrir?](docs/10.md) | `episodio-10` | Comparar código con requisitos y verificar el cierre. |
+[Documentación oficial de GitHub Spec Kit](https://github.github.io/spec-kit/quickstart.html).
 
-En un clon de GitHub: `git switch episodio-01`. Para contribuir con soluciones, mirá [CONTRIBUTING.md](CONTRIBUTING.md); trabajá en tu fork y abrí un PR a la rama del episodio.
+## Consigna
 
-**Si recibiste un archivo `chaskylab-speckit-demo.bundle`**, ejecutá:
-
-```sh
-git clone chaskylab-speckit-demo.bundle chaskylab-speckit-demo
-cd chaskylab-speckit-demo
-git branch -a
-git switch episodio-01
-```
-
-## Probar la referencia en `main`
-
-Necesitás .NET SDK 8 y Python 3. No se usan tokens, dependencias de NuGet adicionales ni datos reales. Levantá una instancia nueva cuando repitas la prueba porque el stock inicial es en memoria.
-
-Terminal 1:
-
-```sh
-dotnet run --project src/Puesto --no-launch-profile --urls http://127.0.0.1:5080
-```
-
-Terminal 2:
-
-```sh
-python pruebas/prueba_http.py
-dotnet run --project pruebas/Reglas
-```
-
-Salida verificada de la prueba HTTP contra la API ASP.NET Core (el pedido que gana puede variar):
+Usá en el chat:
 
 ```text
-Confirmadas: 1
-Sin stock: 1
-Stock final: 0
-Reservas guardadas: 1
+/speckit-plan Diseñá una API de demo local en .NET 8, en memoria y de un solo proceso, con una única operación protegida para decidir y registrar la reserva. Prepará una prueba HTTP concurrente y un reloj controlable.
 ```
 
-**Alcance.** Es una demo local de un solo proceso: no agrega autenticación, persistencia ni coordinación entre instancias. Los archivos de `ejemplos/` fueron escritos para enseñar y **no** son transcripciones de una ejecución de Copilot. Las pruebas de aplicación sí se ejecutaron. En los capítulos que usan Spec Kit, instalá la integración y ejecutá cada habilidad en tu propia sesión.
+Dibujá dónde se decide si hay stock y por qué dos operaciones no pueden confirmar a la vez.
 
-## Fuentes
+## Cómo verificar tu entrega
 
-- [GitHub Spec Kit: guía rápida](https://github.github.com/spec-kit/quickstart)
-- [Instalación y versión fijada v1.4.6](https://github.com/github/spec-kit/blob/v1.4.6/docs/installation.md)
-- [Microsoft Learn: desarrollo guiado por especificaciones, en español](https://learn.microsoft.com/es-es/training/modules/spec-driven-development-github-spec-kit-greenfield-intro/)
+Tu plan identifica estado, endpoints y el límite de un solo proceso. Si se replica el servicio, el bloqueo local ya no alcanza. Entregá el plan y una frase que explique ese límite.
 
-## Documentación oficial
+Si no tenés Copilot, armá el plan a mano con los mismos criterios.
 
-- [Guía de GitHub Spec Kit](https://github.github.io/spec-kit/quickstart.html), con el recorrido de los comandos.
-- [Referencia de la versión v1.4.6](https://github.com/github/spec-kit/blob/v1.4.6/README.md) y [licencia MIT](https://github.com/github/spec-kit/blob/v1.4.6/LICENSE).
+[Preparación común](docs/00-uso.md) · [Cómo compartir tu solución](CONTRIBUTING.md)
